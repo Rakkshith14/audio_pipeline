@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.idea/
+.env
+*.env
+models/
+pipeline_output.json
+pipeline_live_output.json
+temp_recording.wav
+sample_speech.wav
+audio_metrics_output.json
+

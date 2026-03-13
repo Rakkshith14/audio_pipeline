@@ -1,0 +1,102 @@
+# config/pipeline_config.yaml
+
+# Audio Pipeline Configuration
+# Following PDF specifications
+
+audio:
+  sample_rate: 16000
+  frame_length: 2048
+  hop_length: 512
+  window_size_seconds: 5.0
+  window_overlap: 0.5  # 50% overlap
+
+# PDF Section 1.1 - Acoustic thresholds
+acoustic:
+  pitch:
+    fmin: 75
+    fmax: 600
+    variance_min: 0.05
+    variance_max: 0.50
+    monotone_threshold: 0.10
+    instability_threshold: 0.70
+
+  energy:
+    silence_threshold_db: -40
+    min_pause_duration: 0.3
+    energy_variation_target: 0.40
+
+# PDF Section 1.2 - Timing thresholds
+timing:
+  optimal_wpm: 145
+  max_filler_ratio: 0.20
+  pause_threshold: 0.3
+  rapid_speech_threshold: 180
+  excessive_pause_threshold: 0.40
+
+# Transcription provider selection
+transcription:
+  # whisper | assemblyai | deepgram
+  provider: "deepgram"
+
+  whisper:
+    model_size: "base"
+    device: null
+    language: "en"
+    verbose: false
+
+  assemblyai:
+    language_detection: true
+    speaker_detection: false
+
+  deepgram:
+    model: "nova-2"
+    language: "en"
+    speaker_detection: false
+
+# Fallback behavior if cloud provider fails
+fallback:
+  enable_fallback: true
+  fallback_provider: "whisper"
+  max_retries: 1
+
+# PDF Section 1.3 - Behavioral index weights
+behavioral_weights:
+  audio_confidence:
+    filler_ratio: 0.40
+    pitch_variance: 0.30
+    speech_rate: 0.20
+    pause_ratio: 0.10
+
+  audio_engagement:
+    pitch_expressiveness: 0.35
+    energy_expressiveness: 0.35
+    speech_rate: 0.30
+
+# PDF Section 4 - Event detection thresholds
+event_detection:
+  fumble_spike:
+    weight_filler: 0.35
+    weight_pause: 0.25
+    weight_pitch_var: 0.20
+    weight_rate_instability: 0.20
+    threshold: 0.60
+
+  monotone_spike:
+    threshold: 0.10
+
+  vocal_instability:
+    pitch_threshold: 0.70
+    jitter_threshold: 0.65
+
+  rapid_speech:
+    wpm_threshold: 180
+
+  excessive_pause:
+    pause_ratio_threshold: 0.40
+
+# Output configuration
+output:
+  save_json: true
+  save_visualizations: true
+  json_indent: 2
+  include_debug: true

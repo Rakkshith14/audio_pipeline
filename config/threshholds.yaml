@@ -1,0 +1,23 @@
+# config/thresholds.yaml
+audio:
+  sample_rate: 16000
+  window_size_seconds: 5
+  frame_size_ms: 25
+  hop_length_ms: 10
+
+thresholds:
+  pause_rms_threshold: 0.01
+  filler_pause_threshold: 0.3  # seconds
+  max_filler_ratio: 0.20
+  optimal_wpm: 145
+  pitch_variance_min: 0.05
+  pitch_variance_max: 0.50
+  jitter_threshold: 0.1
+  energy_variation_threshold: 0.3
+  speech_rate_instability_threshold: 13
+  fumble_spike_threshold: 0.60
+  excessive_pause_threshold: 0.40
+  rapid_speech_threshold: 180  # WPM
+  monotone_threshold: 0.10
+  vocal_instability_pitch: 0.70
+  vocal_instability_jitter: 0.65

@@ -1,0 +1,32 @@
+# config/window_config.yaml
+
+# Window configuration following PDF Section 4
+window:
+  # Window parameters
+  size_seconds: 5.0
+  overlap: 0.5  # 50% overlap between windows
+  hop_seconds: 2.5  # Calculated: size * (1 - overlap)
+
+  # Minimum requirements
+  min_words_per_window: 3
+  min_voiced_frames: 5
+  min_energy_threshold: 0.001
+
+  # Feature weights for fumble score
+  fumble_weights:
+    filler_ratio: 0.35
+    pause_ratio: 0.25
+    pitch_variance: 0.20
+    rate_instability: 0.20
+
+  # Smoothing parameters
+  smoothing_window: 3  # Moving average window
+  outlier_threshold: 2.5  # Standard deviations
+
+  # Aggregation methods
+  aggregation_methods:
+    pitch: "mean"
+    energy: "mean"
+    filler: "density"
+    pause: "ratio"
+    rate: "wpm"
